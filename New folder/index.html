@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>css grid sample</title>
+    <link rel="shortcut icon" href="images/download.png" type="image/x-icon">
+    <style>
+        div.container {
+            display: grid;
+            grid-template-areas:
+                "theheader theheader theheader rightsidebar"
+                "leftsidebar conten conten rightsidebar"
+                "leftsidebar thefooter thefooter thefooter"
+            ;
+
+        }
+
+        header {
+            grid-area: theheader;
+            background: #333;
+            padding: 30px;
+            color: white;
+
+        }
+
+        aside#leftside {
+            grid-area: leftsidebar;
+            background: #aaa;
+            padding: 30px;
+        }
+
+        aside#rightside {
+            grid-area: rightsidebar;
+            background: #aaa;
+            padding: 30px;
+        }
+
+        main {
+            grid-area: conten;
+            color: #f2f2f2;
+            padding: 30px;
+            background-color: #444;
+        }
+
+        footer {
+            grid-area: thefooter;
+            padding: 30px;
+            background-color: #333;
+            color: #f2f2f2;
+        }
+
+        @media(max-width:600px) {
+            div.container {
+                display: grid;
+                grid-template-areas:
+                    "theheader theheader"
+                    "leftsidebar rightsidebar"
+                    "conten conten"
+                    "thefooter thefooter"
+                ;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>the Header</header>
+        <aside id="leftside">Sidebar</aside>
+        <main>
+            article
+        </main>
+        <aside id="rightside">Sidebar</aside>
+        <footer>the Footer</footer>
+    </div>
+</body>
+
+</html>
